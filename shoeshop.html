@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nazar Impex | Premium Shoe Materials Provider</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap">
+    <style>
+        :root {
+            --primary: #1a3c6e;
+            --secondary: #f5a623;
+            --accent: #2a5298;
+            --light: #f8f9fa;
+            --dark: #333;
+            --gray: #777;
+            --light-gray: #eee;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            font-size: 28px;
+            color: var(--primary);
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--primary);
+        }
+        
+        .logo-text span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            left: 0;
+            bottom: -5px;
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            background: linear-gradient(rgba(26, 60, 110, 0.9), rgba(26, 60, 110, 0.8)), url('data:image/jpeg;base64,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');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--dark);
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 18px;
+            transition: all 0.3s;
+            border: 2px solid var(--secondary);
+        }
+        
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--secondary);
+        }
+        
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 3px;
+            background: var(--secondary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .service-img {
+            height: 240px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        /* Experience Section */
+        .experience {
+            background-color: var(--light);
+        }
+        
+        .experience-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .years-badge {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--dark);
+            font-size: 60px;
+            font-weight: 800;
+            padding: 20px 40px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .experience-content p {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        
+        /* Office & Export Section */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
+            border-top: 4px solid var(--primary);
+        }
+        
+        .info-card h3 {
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-card h3 i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .places-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .place-tag {
+            background-color: var(--light);
+            padding: 6px 15px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background-color: var(--light);
+        }
+        
+        .contact-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .contact-email {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 4px;
+            font-size: 22px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        .contact-email:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .footer-column p, .footer-column li {
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+            font-size: 14px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background-color: white;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                transition: left 0.3s;
+                padding: 20px 0;
+            }
+            
+            nav.active ul {
+                left: 0;
+            }
+            
+            nav li {
+                margin: 0;
+                text-align: center;
+                padding: 15px 0;
+            }
+            
+            .hero {
+                padding: 130px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 34px;
+            }
+            
+            .section-title h2 {
+                font-size: 30px;
+            }
+            
+            .years-badge {
+                font-size: 50px;
+                padding: 15px 30px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .section-title h2 {
+                font-size: 26px;
+            }
+            
+            .years-badge {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-shoe-prints"></i></div>
+                <div class="logo-text">Nazar<span>Impex</span></div>
+            </div>
+            
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#office">Office & Export</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Premium Shoe Materials & Accessories</h1>
+            <p>Providing high-quality shoe materials and accessories to manufacturers for over a decade. Exporting to top companies locally and internationally.</p>
+            <a href="#contact" class="cta-button">Get In Touch</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Products & Services</h2>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Board Items -->
+                <div class="service-card">
+                    <img src="https://5.imimg.com/data5/SELLER/Default/2024/6/426102743/CK/DD/NK/30904432/shank-board-sheet.jpg" alt="Board Items" class="service-img">
+                    <div class="service-content">
+                        <h3> insol Board </h3>
+                        <p>High-quality board materials for shoe manufacturing, ensuring durability and comfort.</p>
+                    </div>
+                </div>
+                
+               
+                
+                <!-- Shank Board -->
+                <div class="service-card">
+                    <img src="https://image.made-in-china.com/2f0j00MSTVRiKgbkql/Lady-High-Heel-Insole-Shank-Board-Insole-for-Shoes-Making.jpg" alt="Shank Board" class="service-img">
+                    <div class="service-content">
+                        <h3>Shank Board</h3>
+                        <p>Durable shank board materials for structural integrity in shoe manufacturing.</p>
+                    </div>
+                </div>
+                
+                <!-- EVA Sheet -->
+                <div class="service-card">
+                    <img src="data:image/jpeg;base64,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" alt="EVA Sheet" class="service-img">
+                    <div class="service-content">
+                        <h3>EVA Sheet</h3>
+                        <p>Lightweight and flexible EVA sheets for comfortable and resilient shoe components.</p>
+                    </div>
+                </div>
+                
+                <!-- Shank -->
+                <div class="service-card">
+                    <img src="data:image/jpeg;base64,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QEREBERAREQEREENYhugmqMQqaiWobFBJK6RuQF0ha7U3vZrO/XuV7LW7P4QDyLGVFQLgWtNK51uBkPNZ4W7lp28qoxGpxWopIvlEzGFuWCPNkDXRsddwHN4k853msns3ubq5OdVytpWm3Mhs+U9JDn8G9XFyoj2mxOqpp5KmOQUr5M98trhsjsxY1ljZt7WuBwHBX2AbFV9c7PDTvcHG7p6i7GEu5xdrq6973Gbip+2b3d4fR2McDXyD/Fk57yeu50afqgLajomoivZvcvTss6vlNQ4cI23jhHgNT5gdikvDsNhp2ZIImRMH0WNa0eQUF4jvdxOqldFh8LW3LsnJxumlLQbB1jcDS30bC60XH8dxGR7o62epztNnRyOezKeOsYsBxvw6VFdRYltRRQevqoWdjpG38r3WqYpvkwqK4Y+SYj/ACozb7T8oUA4PBR2JqHPB6A2wB79LrMsxPDYvVw5iOktuftOOi3PD9Zvl+N8rN+Mr9KSgv1OkeXfusbb95YOq28x2f0ZI4Gn2GMGl+s5nLWqvbPojhaOouN7eAAVtBVYjU6QRSv/AEUTiNfygD8Vc8J/U3y+MpWUtfUX+U1srweIdJIW/ZuGjyWO+ZaWP05QT3tHw1WTpN2mNTnnU7mg63mka0eWYuv4LYKDcVWOF5qmCPsaHyEfwhOXj/IuX60h0lEzgM3g53xVF2LQD0If4QpfotxFKPW1U7+xojZ8Q4rOUm5vCWelFLJ9eV/8pCnM4uf341fhG3xJKoHGXjgIx+r+JXT9Lu6wmP0aGE/Xbn4/XJ6llafZyiZ6ukp224ZYYx19Te0+anOrxjkmfGpXtLHSc08WiwB77Kps7iz6aphqIhmfC8PDfaA0c024AtJF+i67AbSsHBjR+qPwX22Jo4AeQUttMc5bW7c4picZpxSOZC4tJZHDK9zsrgQC8j2gOAHBbnuDpaqBtTFUU8sTHFkrHSMcwE2yubrbWwYfNS5ZeqK8XqIgIiICIiAiIgIiIPkNGptx49vevpEQFRq2FzHNHEtIHeQQqyFByzu22wGFTSvkgMuePkyA4NcwtdfiQdCRr3BYzHMRqMTrJZ2wudJIQeTha5+VrWhrRoCTo3j38OC6NZu3wsTPnNKx75HmQ5y5zQ5xLjZhOUakm1ls1LSRxtDYmNY0cGsaGgeAQc4YBufxKosZWtpmG2spu+1r3EbbnwcWrf8AB9x1GyxqZpZjbUNtGwnwu636ylZEGvYTsPhtP6mjhB9pzc7vtvufes+1gHAW7l9IgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIg//Z" alt="Shank" class="service-img">
+                    <div class="service-content">
+                        <h3>Shank</h3>
+                        <p>Premium shoe shanks that provide arch support and stability in footwear.</p>
+                    </div>
+                </div>
+                
+                <!-- Cement Roll -->
+                <div class="service-card">
+                    <img src="data:image/jpeg;base64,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" alt="Cement Roll" class="service-img">
+                    <div class="service-content">
+                        <h3>Cement Roll</h3>
+                        <p>High-quality adhesive rolls for secure bonding in shoe assembly.</p>
+                    </div>
+                </div>
+                
+                <!-- Tape -->
+                <div class="service-card">
+                    <img src="data:image/jpeg;base64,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" alt="Tape" class="service-img">
+                    <div class="service-content">
+                        <h3>Tape</h3>
+                        <p>Specialized tapes for shoe manufacturing, ensuring durability and performance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Experience</h2>
+            </div>
+            
+            <div class="experience-content">
+                <div class="years-badge">10+ Years</div>
+                <p>With over a decade of dedicated service in the shoe materials industry, Nazar Impex has established itself as a trusted provider of premium shoe accessories. Our extensive experience enables us to understand the specific needs of shoe manufacturers and deliver materials that meet the highest standards of quality and durability.</p>
+                <p>We have built strong relationships with both local and international clients, consistently delivering products that enhance the manufacturing process and final product quality.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Office & Export Section -->
+    <section id="office">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Office & Export Network</h2>
+            </div>
+            
+            <div class="info-cards">
+                <div class="info-card">
+                    <h3><i class="fas fa-building"></i> Our Office</h3>
+                    <p><strong>Location:</strong> Thuthipet via Kandramballi Road</p>
+                    <p>Our strategically located office serves as the hub for our operations, ensuring efficient distribution of materials to our clients.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-globe-asia"></i> Export Network</h3>
+                    <p>Our products are exported to top companies locally and internationally. We maintain a robust supply chain to meet domestic and international demand.</p>
+                    <p>We are proud to serve manufacturers across various regions, ensuring timely delivery and consistent quality.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> Service Areas</h3>
+                    <p>We export our products to key manufacturing hubs including:</p>
+                    <div class="places-list">
+                        <span class="place-tag">Ranipet</span>
+                        <span class="place-tag">Vaniyambadi</span>
+                        <span class="place-tag">Visharam</span>
+                        <span class="place-tag">Ambur</span>
+                        <span class="place-tag">Thirupattur</span>
+                        <span class="place-tag">Surrounding Areas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+            </div>
+            
+            <div class="contact-content">
+                <p>Get in touch with us for premium shoe materials and accessories. We're ready to supply your manufacturing needs with quality products and reliable service.</p>
+                <a href="mailto:nazarimpex@yahoo.com" class="contact-email">nazarimpex@yahoo.com</a>
+                <p style="margin-top: 30px;">Reach out to us for quotes, product inquiries, or to discuss your specific requirements. Our team is available to assist you with your shoe material needs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Nazar Impex</h3>
+                    <p>Premium provider of shoe materials and accessories with over 10 years of industry experience.</p>
+                    <p>Supplying top companies locally and internationally with quality products.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home" style="color: white; text-decoration: none;">Home</a></li>
+                        <li><a href="#services" style="color: white; text-decoration: none;">Services</a></li>
+                        <li><a href="#experience" style="color: white; text-decoration: none;">Experience</a></li>
+                        <li><a href="#office" style="color: white; text-decoration: none;">Office & Export</a></li>
+                        <li><a href="#contact" style="color: white; text-decoration: none;">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> nazarimpex@yahoo.com</p>
+                    <p><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Thuthipet via Kandramballi Road</p>
+                    <p><i class="fas fa-history" style="margin-right: 10px;"></i> 10+ Years of Service</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Nazar Impex. All Rights Reserved. | Premium Shoe Materials Provider</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            
+            // Change icon
+            const icon = mobileToggle.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Close mobile menu when clicking a link
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                const icon = mobileToggle.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add shadow to header on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.12)';
+            } else {
+                header.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.08)';
+            }
+        });
+    </script>
+</body>
+</html>
